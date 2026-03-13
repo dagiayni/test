@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ministry of Education | National Examination Result Page" />
+  <link rel="icon" href="moe.png" type="image/png" />
+  <link rel="apple-touch-icon" href="moe.png" />
+  <title>Ministry of Education</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Times New Roman', Times, serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background-color: #1a3a6b;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    .header-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .header-text p {
+      font-size: 12.5px;
+      color: #c8d8f0;
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      flex: 1;
+      padding: 16px 14px 24px;
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Back to Home */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #2563eb;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      margin-bottom: 16px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #1d4ed8;
+    }
+
+    .back-link i {
+      font-size: 13px;
+    }
+
+    /* ── VERIFIED BANNER ── */
+    .verified-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(16,185,129,0.08);
+    }
+
+    .check-circle {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 4px 12px rgba(16,185,129,0.2);
+    }
+
+    .check-circle i {
+      font-size: 28px;
+      color: #059669;
+    }
+
+    .verified-card h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #065f46;
+      margin-bottom: 10px;
+    }
+
+    .verified-card p {
+      font-size: 14px;
+      color: #047857;
+      line-height: 1.6;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    /* ── INFO CARD ── */
+    .info-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+
+    .info-field {
+      padding: 14px 8px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .info-field:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #6b7280;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .info-label i {
+      color: #1e40af;
+      font-size: 14px;
+      width: 18px;
+      text-align: center;
+    }
+
+    .info-value {
+      font-size: 15.5px;
+      color: #111827;
+      font-weight: 400;
+      padding-left: 26px;
+    }
+
+    /* ── SCORE CARD ── */
+    .score-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+
+    .score-field {
+      padding: 14px 8px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .score-field:last-child {
+      border-bottom: none;
+    }
+
+    .score-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #6b7280;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .score-label i {
+      color: #1e40af;
+      font-size: 14px;
+    }
+
+    .score-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+      padding-left: 26px;
+      margin-bottom: 8px;
+    }
+
+    /* Progress Bar */
+    .progress-bar-wrap {
+      background: #e5e7eb;
+      border-radius: 9999px;
+      height: 10px;
+      overflow: hidden;
+      margin: 4px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      border-radius: 9999px;
+      transition: width 1s ease;
+    }
+
+    /* Status badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      color: #166534;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 9999px;
+    }
+
+    .status-badge i {
+      color: #16a34a;
+      font-size: 15px;
+    }
+
+    /* ── IMPORTANT NOTE ── */
+    .note-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+
+    .note-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .note-icon {
+      width: 38px;
+      height: 38px;
+      background: #1e40af;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .note-icon i {
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    .note-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .note-card p {
+      font-size: 14px;
+      color: #4b5563;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .note-card p a {
+      color: #2563eb;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .complaint-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 3px 10px rgba(37,99,235,0.35);
+    }
+
+    .complaint-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-1px);
+    }
+
+    .complaint-btn:active {
+      transform: translateY(0);
+    }
+
+    .complaint-btn i {
+      font-size: 15px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #1a3a6b;
+      color: #c8d8f0;
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 13px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (min-width: 540px) {
+      .main {
+        padding: 24px 20px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <img src="moe.png" alt="Ministry of Education Logo" class="header-logo" />
+    <div class="header-text">
+      <h1>Ministry of Education</h1>
+      <p>National Examination Result Page</p>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Back to Home -->
+    <a href="#" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Home
+    </a>
+
+    <!-- Verified Banner -->
+    <div class="verified-card">
+      <div class="check-circle">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2>Exit Exam Certificate Verified</h2>
+      <p>This certificate has been successfully verified through the official Ministry of Education portal.</p>
+    </div>
+
+    <!-- Student Info Card -->
+    <div class="info-card">
+
+      <div class="info-field">
+        <div class="info-label">
+          <i class="fa-solid fa-user"></i>
+          Username
+        </div>
+        <div class="info-value">euee37558118</div>
+      </div>
+
+      <div class="info-field">
+        <div class="info-label">
+          <i class="fa-solid fa-id-card"></i>
+          Full Name
+        </div>
+        <div class="info-value">Dagim Aynadis Assefa</div>
+      </div>
+
+      <div class="info-field">
+        <div class="info-label">
+          <i class="fa-solid fa-venus-mars"></i>
+          Gender
+        </div>
+        <div class="info-value">Male</div>
+      </div>
+
+      <div class="info-field">
+        <div class="info-label">
+          <i class="fa-solid fa-building-columns"></i>
+          Institution
+        </div>
+        <div class="info-value">UNITY UNIVERSITY</div>
+      </div>
+
+      <div class="info-field">
+        <div class="info-label">
+          <i class="fa-solid fa-book-open"></i>
+          Exam Topic
+        </div>
+        <div class="info-value">Computer Science</div>
+      </div>
+
+    </div>
+
+    <!-- Score Card -->
+    <div class="score-card">
+
+      <div class="score-field">
+        <div class="score-label">
+          <i class="fa-solid fa-calendar"></i>
+          Examination Year
+        </div>
+        <div class="score-value" style="font-size:17px;">2018 Mid Year</div>
+      </div>
+
+      <div class="score-field">
+        <div class="score-label">Total Score</div>
+        <div class="score-value">60%</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width: 60%;"></div>
+        </div>
+      </div>
+
+      <div class="score-field">
+        <div class="score-label">Status</div>
+        <div style="padding-top:4px;">
+          <span class="status-badge">
+            <i class="fa-solid fa-circle-check"></i>
+            Pass
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Important Note -->
+    <div class="note-card">
+      <div class="note-header">
+        <div class="note-icon">
+          <i class="fa-solid fa-info"></i>
+        </div>
+        <h3>Important Note</h3>
+      </div>
+      <p>
+        This is your official examination result. For any discrepancies or concerns, please submit a <a href="#">complaint</a>.
+      </p>
+      <button class="complaint-btn">
+        <i class="fa-solid fa-flag"></i>
+        Submit Complaint
+      </button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    &copy; 2026 Ministry of Education. All rights reserved.
+  </footer>
+
+</body>
+</html>
